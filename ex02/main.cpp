@@ -6,20 +6,37 @@
 /*   By: ldesboui <ldesboui@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 16:11:55 by ldesboui          #+#    #+#             */
-/*   Updated: 2026/04/29 16:41:13 by ldesboui         ###   ########.fr       */
+/*   Updated: 2026/04/29 18:51:01 by ldesboui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "Array.hpp"
 
-void	nullify(int &a)
-{
-	a = 0;
-}
-
 int	main(void)
 {
-	int tab[10] = {1, 2, 3 , 4, 5, 6, 7, 8 , 9 , 10};
-	::iter(tab, 10, nullify);
-	for (int i = 0; i < 10; ++i)
-		std::cout << tab[i] << std::endl;
+	Array<int> arr;
+
+	if (arr.size() == 0)
+		std::cout << "Array is empty" << std::endl;
+	Array<char> arrchar(10);
+	arrchar[5] = '1';
+	Array<char> arrchar2 = arrchar;
+	Array<char> arrchar3(arrchar2);
+	std::cout << arrchar[5] << std::endl;
+	std::cout << arrchar2[5] << std::endl;
+	std::cout << arrchar3[5] << std::endl;
+	arrchar2[5] = '2';
+	arrchar3[5] = '3';
+	std::cout << arrchar[5] << std::endl;
+	std::cout << arrchar2[5] << std::endl;
+	std::cout << arrchar3[5] << std::endl;
+	try
+	{
+		char a = arrchar[10];
+		a = 2;
+		(void)arrchar;
+	}
+	catch(std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 }

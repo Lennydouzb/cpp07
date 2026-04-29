@@ -6,10 +6,11 @@
 /*   By: ldesboui <ldesboui@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/29 16:41:19 by ldesboui          #+#    #+#             */
-/*   Updated: 2026/04/29 17:00:54 by ldesboui         ###   ########.fr       */
+/*   Updated: 2026/04/29 18:21:41 by ldesboui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #pragma once
+#include <iostream>
 
 template<typename T>
 class Array
